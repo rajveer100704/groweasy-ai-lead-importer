@@ -291,6 +291,12 @@ cd backend
 npm test
 ```
 
+### TypeScript Configuration for Testing
+To keep the production builds lean and prevent Jest type-definition issues on Render deployments, we separate our TypeScript configurations:
+* **`tsconfig.json`**: Used for production builds. It excludes the `types` array to prevent loading test packages.
+* **`tsconfig.test.json`**: Extends `tsconfig.json` and loads `node` and `jest` types specifically for the testing environment.
+* **`jest.config.js`**: Explicitly configured to use `tsconfig.test.json`.
+
 ### Coverage & Test Suites (46 Tests, 10 Suites)
 All 46 unit tests pass cleanly:
 
