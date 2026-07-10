@@ -14,8 +14,15 @@ export async function handleImport(
       throw new AppError('No file uploaded. Please include a CSV file in the request.', 400, 'NO_FILE');
     }
 
-    const response = await importLeads(file.buffer);
-    logger.info({ event: 'summary_generated', total: response.summary.total, imported: response.summary.imported });
+    const response = await importLeads(file.buffer, req.requestId);
+    logger.info({
+      requestId: req.requestId,
+      event: 'summary_generated',
+      total: response.summary.total,
+      imported: response.summary.imported,
+      skipped: response.summary.skipped,
+      failed: response.summary.failed,
+    });
     res.status(200).json(response);
   } catch (err) {
     next(err);

@@ -11,9 +11,9 @@ import { config } from '../config';
 /**
  * Top level orchestrator that runs the import engine.
  */
-export async function importLeads(buffer: Buffer): Promise<ImportResponse> {
+export async function importLeads(buffer: Buffer, requestId?: string): Promise<ImportResponse> {
   const startTime = Date.now();
-  logger.info({ event: 'import_started', fileSize: buffer.length });
+  logger.info({ requestId, event: 'import_started', fileSize: buffer.length });
 
   // 1. Parse CSV
   const parsedRows = await parseCSV(buffer);
@@ -21,7 +21,7 @@ export async function importLeads(buffer: Buffer): Promise<ImportResponse> {
   // Enforce Row limits
   const targetRows = parsedRows.slice(0, config.maxRows);
   if (parsedRows.length > config.maxRows) {
-    logger.warn({ event: 'rows_truncated', total: parsedRows.length, allowed: config.maxRows });
+    logger.warn({ requestId, event: 'rows_truncated', total: parsedRows.length, allowed: config.maxRows });
   }
 
   // 2. Normalize rows
@@ -35,52 +35,71 @@ export async function importLeads(buffer: Buffer): Promise<ImportResponse> {
   
   const importedRecords: CRMRecord[] = [];
   const skippedRecords: SkippedRecord[] = [];
+  const warnings: string[] = [];
+  let failedCount = 0;
 
-  logger.info({ event: 'batch_processing_started', totalBatches: batches.length });
+  logger.info({ requestId, event: 'batch_processing_started', totalBatches: batches.length });
 
   // 5. Process batches sequentially
   for (let i = 0; i < batches.length; i++) {
     const batch = batches[i]!;
-    logger.info({ event: 'batch_started', batchIndex: i + 1, batchSize: batch.length });
+    logger.info({ requestId, event: 'batch_started', batchIndex: i + 1, batchSize: batch.length });
     
-    const aiRecords = await extractBatch(batch, i + 1);
-    
-    // Map back to CRM records
-    for (let j = 0; j < aiRecords.length; j++) {
-      const aiRecord = aiRecords[j]!;
-      // Need original row context for raw tracking
-      const globalIndex = i * config.batchSize + j;
-      const originalRow = normalizedRows[globalIndex] || {};
+    try {
+      const aiRecords = await extractBatch(batch, i + 1, requestId);
       
-      const { record, skipped } = mapToCRMRecord(aiRecord, originalRow);
-      if (record) {
-        importedRecords.push(record);
-      } else if (skipped) {
-        skippedRecords.push(skipped);
-        logger.warn({ event: 'record_skipped', reason: skipped.reason });
+      // Map back to CRM records
+      for (let j = 0; j < aiRecords.length; j++) {
+        const aiRecord = aiRecords[j]!;
+        // Need original row context for raw tracking
+        const globalIndex = i * config.batchSize + j;
+        const originalRow = normalizedRows[globalIndex] || {};
+        
+        const { record, skipped } = mapToCRMRecord(aiRecord, originalRow);
+        if (record) {
+          importedRecords.push(record);
+        } else if (skipped) {
+          skippedRecords.push(skipped);
+          logger.warn({ requestId, event: 'record_skipped', reason: skipped.reason });
+        }
       }
+      
+      logger.info({ requestId, event: 'batch_completed', batchIndex: i + 1, extracted: aiRecords.length });
+    } catch (err: any) {
+      logger.error({ requestId, event: 'batch_failed', batchIndex: i + 1, error: err.message });
+      warnings.push(`Batch ${i + 1} failed: ${err.message}`);
+      failedCount += batch.length;
     }
-    
-    logger.info({ event: 'batch_completed', batchIndex: i + 1, extracted: aiRecords.length });
   }
 
   const durationMs = Date.now() - startTime;
   logger.info({
+    requestId,
     event: 'import_completed',
     total: targetRows.length,
     imported: importedRecords.length,
     skipped: skippedRecords.length,
+    failed: failedCount,
     durationMs,
   });
 
+  const MAX_SKIPPED_PREVIEW = 50;
+  const skippedPreview = skippedRecords.slice(0, MAX_SKIPPED_PREVIEW);
+
   return {
     success: true,
+    requestId,
+    processingTimeMs: durationMs,
     summary: {
       total: targetRows.length,
       imported: importedRecords.length,
       skipped: skippedRecords.length,
+      failed: failedCount,
     },
     records: importedRecords,
-    skipped: skippedRecords,
+    skippedPreview,
+    skippedCount: skippedRecords.length,
+    warnings,
+    skipped: skippedPreview, // kept for compatibility, limited to preview size
   };
 }

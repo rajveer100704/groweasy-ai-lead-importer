@@ -5,8 +5,11 @@ import rateLimit from 'express-rate-limit';
 import importRoutes from './routes/import.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { config } from './config';
+import { requestIdMiddleware } from './middleware/request-id.middleware';
 
 const app = express();
+
+app.use(requestIdMiddleware);
 
 // Security Middlewares
 app.use(helmet());

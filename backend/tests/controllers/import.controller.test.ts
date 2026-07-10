@@ -72,7 +72,7 @@ describe('Import Controller Tests', () => {
 
     await handleImport(mockReq as Request, mockRes as Response, mockNext);
 
-    expect(mockedImportLeads).toHaveBeenCalledWith(mockReq.file?.buffer);
+    expect(mockedImportLeads).toHaveBeenCalledWith(mockReq.file?.buffer, undefined);
     expect(statusMock).toHaveBeenCalledWith(200);
     expect(jsonMock).toHaveBeenCalledWith(mockImportResponse);
     expect(mockNext).not.toHaveBeenCalled();
@@ -114,7 +114,7 @@ describe('Import Controller Tests', () => {
 
     await handleImport(mockReq as Request, mockRes as Response, mockNext);
 
-    expect(mockedImportLeads).toHaveBeenCalledWith(mockReq.file?.buffer);
+    expect(mockedImportLeads).toHaveBeenCalledWith(mockReq.file?.buffer, undefined);
     expect(mockNext).toHaveBeenCalledWith(serviceError);
     expect(statusMock).not.toHaveBeenCalled();
   });

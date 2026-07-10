@@ -19,8 +19,29 @@ export function useImport({ onSuccess, onError }: UseImportParams) {
       }
     },
     onError: (error: any) => {
-      const apiMessage = error.response?.data?.error?.message;
-      onError(apiMessage || error.message || 'An error occurred during import');
+      let errorMessage = 'An error occurred during import';
+      if (axios.isAxiosError(error)) {
+        if (error.response) {
+          const status = error.response.status;
+          const apiMessage = error.response.data?.error?.message;
+          if (status === 429) {
+            errorMessage = 'Gemini AI API quota exceeded. Please try again later.';
+          } else if (status === 413) {
+            errorMessage = 'The CSV file exceeds the maximum size limit of 10MB.';
+          } else if (status === 400) {
+            errorMessage = apiMessage || 'Invalid CSV format or validation failed.';
+          } else {
+            errorMessage = apiMessage || `Server returned error (${status}).`;
+          }
+        } else if (error.request) {
+          errorMessage = 'Network error: No response received from server. Please verify your connection.';
+        } else {
+          errorMessage = error.message;
+        }
+      } else {
+        errorMessage = error.message || errorMessage;
+      }
+      onError(errorMessage);
     },
   });
 }

@@ -25,12 +25,18 @@ export interface ImportSummary {
   total: number;
   imported: number;
   skipped: number;
+  failed?: number;
 }
 
 export interface ImportResponse {
   success: boolean;
+  requestId?: string;
+  processingTimeMs?: number;
   summary: ImportSummary;
   records: CRMRecord[];
+  skippedPreview?: SkippedRecord[];
+  skippedCount?: number;
+  warnings?: string[];
   skipped: SkippedRecord[];
   error?: {
     code: string;

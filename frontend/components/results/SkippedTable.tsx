@@ -4,12 +4,16 @@ import { SkippedRecord } from '../../types';
 
 interface SkippedTableProps {
   skipped: SkippedRecord[];
+  skippedCount?: number;
 }
 
-export function SkippedTable({ skipped }: SkippedTableProps) {
+export function SkippedTable({ skipped, skippedCount }: SkippedTableProps) {
   const [isOpen, setIsOpen] = useState(false);
 
-  if (skipped.length === 0) return null;
+  const displayCount = skippedCount !== undefined ? skippedCount : skipped.length;
+  const isTruncated = displayCount > skipped.length;
+
+  if (displayCount === 0) return null;
 
   return (
     <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-6 w-full max-w-7xl mx-auto mt-6">
@@ -18,8 +22,13 @@ export function SkippedTable({ skipped }: SkippedTableProps) {
         className="w-full flex items-center justify-between text-left focus:outline-none"
       >
         <div>
-          <h3 className="text-lg font-bold text-red-800">Skipped Records ({skipped.length})</h3>
-          <p className="text-xs text-gray-500 mt-0.5">Records skipped due to missing email and phone number</p>
+          <h3 className="text-lg font-bold text-red-800">Skipped Records ({displayCount})</h3>
+          <p className="text-xs text-gray-500 mt-0.5">
+            {isTruncated 
+              ? `Showing first ${skipped.length} skipped records due to missing email and phone number (out of ${displayCount} total)`
+              : 'Records skipped due to missing email and phone number'
+            }
+          </p>
         </div>
         {isOpen ? <ChevronUp className="w-5 h-5 text-gray-500" /> : <ChevronDown className="w-5 h-5 text-gray-500" />}
       </button>

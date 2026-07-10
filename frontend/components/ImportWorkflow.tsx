@@ -108,7 +108,7 @@ export function ImportWorkflow() {
           
           <ResultTable records={importResult.records} />
           
-          <SkippedTable skipped={importResult.skipped} />
+          <SkippedTable skipped={importResult.skipped} skippedCount={importResult.skippedCount} />
 
           <div className="flex justify-start">
             <button
