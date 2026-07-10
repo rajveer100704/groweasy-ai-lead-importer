@@ -2,8 +2,6 @@
 
 > AI-powered CSV importer that intelligently extracts CRM lead information from any CSV format.
 
-Built for the GrowEasy Software Developer Internship Assignment.
-
 ---
 
 ## Architecture
