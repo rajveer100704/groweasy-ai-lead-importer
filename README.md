@@ -53,7 +53,6 @@ Create a `.env` file under the `/backend` directory:
 ```env
 PORT=3001
 GEMINI_API_KEY=your_gemini_api_key_here
-ENABLE_MOCK_AI=true
 ```
 > **Mock Mode**: Setting `ENABLE_MOCK_AI=true` runs the `MockGeminiProvider` using a local heuristic parser that cleans names and structures files without reaching the Google Gemini API. Perfect for offline development.
 
