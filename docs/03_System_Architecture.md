@@ -193,7 +193,7 @@ GitHub Repository
     │                   URL: https://groweasy-importer.vercel.app
     │
     └── /backend   ──► Render (auto-deploy on push to main)
-                        URL: https://groweasy-importer-api.onrender.com
+                        URL: https://groweasy-ai-lead-importer.onrender.com
 ```
 
 ### Environment Isolation

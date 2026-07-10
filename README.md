@@ -170,7 +170,7 @@ docker compose up --build
 
 The system is deployed and live at the following staging targets:
 * **Frontend (Vercel)**: [https://groweasy-importer.vercel.app](https://groweasy-importer.vercel.app)
-* **Backend API (Render)**: [https://groweasy-importer-api.onrender.com](https://groweasy-importer-api.onrender.com)
+* **Backend API (Render)**: [https://groweasy-ai-lead-importer.onrender.com](https://groweasy-ai-lead-importer.onrender.com)
 
 ---
 

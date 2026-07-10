@@ -23,7 +23,7 @@
 
 | Setting | Value |
 |---|---|
-| Name | `groweasy-importer-api` |
+| Name | `groweasy-ai-lead-importer` |
 | Root Directory | `backend` |
 | Environment | `Node` |
 | Build Command | `npm install && npm run build` |
@@ -42,7 +42,7 @@
 | `NODE_ENV` | `production` |
 
 5. Deploy.
-6. Note your backend URL: `https://groweasy-importer-api.onrender.com`
+6. Note your backend URL: `https://groweasy-ai-lead-importer.onrender.com`
 
 ---
 
@@ -65,7 +65,7 @@
 
 | Key | Value |
 |---|---|
-| `NEXT_PUBLIC_API_URL` | `https://groweasy-importer-api.onrender.com` |
+| `NEXT_PUBLIC_API_URL` | `https://groweasy-ai-lead-importer.onrender.com` |
 
 5. Deploy.
 6. Note your frontend URL: `https://groweasy-importer.vercel.app`

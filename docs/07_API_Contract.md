@@ -9,7 +9,7 @@
 | Environment | URL |
 |---|---|
 | Development | `http://localhost:3001` |
-| Production | `https://groweasy-importer-api.onrender.com` |
+| Production | `https://groweasy-ai-lead-importer.onrender.com` |
 
 ---
 
