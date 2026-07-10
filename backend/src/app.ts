@@ -36,6 +36,17 @@ app.use('/api', limiter);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Root Endpoint
+app.get('/', (req, res) => {
+  res.status(200).json({
+    service: 'GrowEasy AI Lead Importer API',
+    version: '1.0.0',
+    status: 'running',
+    documentation: '/health',
+    importEndpoint: '/api/import',
+  });
+});
+
 // Health Check
 app.get('/health', (req, res) => {
   res.status(200).json({
