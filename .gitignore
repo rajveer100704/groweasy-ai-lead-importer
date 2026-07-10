@@ -1,0 +1,27 @@
+# Root
+node_modules/
+.env
+.env.local
+.DS_Store
+*.log
+npm-debug.log*
+
+# Backend
+backend/dist/
+backend/node_modules/
+backend/.env
+backend/coverage/
+
+# Frontend
+frontend/.next/
+frontend/node_modules/
+frontend/.env.local
+frontend/out/
+frontend/coverage/
+
+# Docker
+.docker/
+
+# IDE
+.vscode/
+.idea/

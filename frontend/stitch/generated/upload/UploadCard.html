@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Import External Leads - CRM Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f3f4f5",
+                    "primary-container": "#294744",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#accdc9",
+                    "surface-bright": "#f8f9fa",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-background": "#191c1d",
+                    "outline-variant": "#c1c8c6",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed": "#00201e",
+                    "primary": "#11312e",
+                    "surface-tint": "#466461",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#0a1f1d",
+                    "on-secondary-container": "#007352",
+                    "on-surface-variant": "#414847",
+                    "outline": "#717877",
+                    "on-surface": "#191c1d",
+                    "secondary-fixed": "#86f8c8",
+                    "surface-container": "#edeeef",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#d0e7e4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#69dbad",
+                    "on-tertiary-fixed-variant": "#364b48",
+                    "on-primary-fixed-variant": "#2e4c49",
+                    "secondary-container": "#86f8c8",
+                    "on-secondary-fixed-variant": "#005139",
+                    "inverse-surface": "#2e3132",
+                    "tertiary": "#1c302d",
+                    "on-secondary-fixed": "#002115",
+                    "surface": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#b5cbc8",
+                    "inverse-primary": "#accdc9",
+                    "tertiary-container": "#324644",
+                    "on-tertiary-container": "#9db3b0",
+                    "on-primary-container": "#94b5b0",
+                    "surface-dim": "#d9dadb",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#c8e9e5",
+                    "secondary": "#006c4d",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary": "#ffffff",
+                    "mint-green": "#3eb489",
+                    "teal-deep": "#294744"
+            },
+            "borderRadius": {
+                    "DEFAULT": "8px",
+                    "lg": "8px",
+                    "xl": "12px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "space-sm": "8px",
+                    "space-lg": "24px",
+                    "container-max-width": "1440px",
+                    "gutter": "24px",
+                    "space-md": "16px",
+                    "sidebar-width": "260px",
+                    "unit": "4px",
+                    "space-xs": "4px",
+                    "space-xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .modal-overlay {
+            background-color: rgba(25, 28, 29, 0.4);
+            backdrop-filter: blur(4px);
+        }
+        .upload-dropzone {
+            border: 2px dashed #294744;
+            transition: all 0.2s ease-in-out;
+        }
+        .upload-dropzone:hover {
+            background-color: rgba(41, 71, 68, 0.04);
+            border-color: #3eb489;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex items-center justify-center p-gutter">
+<!-- Modal Container -->
+<div class="fixed inset-0 modal-overlay z-40 flex items-center justify-center p-4">
+<section class="bg-surface-container-lowest w-full max-w-[600px] rounded-xl shadow-xl flex flex-col overflow-hidden animate-in fade-in zoom-in duration-300">
+<!-- Header Section -->
+<header class="p-space-lg flex flex-col gap-space-xs border-b border-outline-variant">
+<div class="flex justify-between items-start">
+<h1 class="font-headline-md text-headline-md text-primary">Import External Leads</h1>
+<button aria-label="Close modal" class="text-on-surface-variant hover:bg-surface-container-high p-1 rounded-full transition-colors cursor-pointer">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Upload a CSV from Facebook Ads, Google Ads, agency exports, or any source
+                </p>
+</header>
+<!-- Modal Content -->
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Upload Zone -->
+<div class="upload-dropzone rounded-lg p-space-xl flex flex-col items-center justify-center text-center cursor-pointer bg-surface" id="drop-zone">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-primary text-[28px]">upload_file</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface font-medium mb-space-xs">
+                        Drag &amp; drop your CSV file here
+                    </p>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface-variant">
+<span>or</span>
+<button class="text-teal-deep font-semibold underline hover:text-secondary transition-colors">Browse File</button>
+</div>
+<input accept=".csv" class="hidden" id="file-input" type="file"/>
+</div>
+<!-- Support Info & Links -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<p class="font-label-md text-label-md">Supported format: .csv • Max size: 10MB</p>
+</div>
+<a class="flex items-center gap-space-xs text-teal-deep hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="font-label-md text-label-md font-semibold">Download Sample CSV</span>
+</a>
+</div>
+<!-- AI Insight Preview (The Quiet Engine Aesthetic) -->
+<div class="bg-surface-container-low border-l-4 border-primary p-space-md rounded-r-lg">
+<div class="flex gap-space-md">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold uppercase mb-1">AI Recommendation</p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Ensure your CSV includes <strong class="text-on-surface">Email</strong> or <strong class="text-on-surface">Phone</strong> headers for optimal duplicate detection and lead scoring accuracy.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Section -->
+<footer class="p-space-lg bg-surface-container-low flex flex-col-reverse md:flex-row justify-end gap-space-md">
+<button class="px-space-lg py-space-sm text-teal-deep font-semibold hover:bg-surface-container-high rounded-lg transition-colors cursor-pointer text-body-md">
+                    Cancel
+                </button>
+<button class="px-space-xl py-space-sm bg-mint-green text-white font-bold rounded-lg hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer shadow-sm text-body-md">
+                    Import Leads
+                </button>
+</footer>
+</section>
+</div>
+</body></html>
